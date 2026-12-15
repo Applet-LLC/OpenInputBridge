@@ -420,10 +420,14 @@ OibCreateControlDevices(
             return status;
         }
 
+        // Explicitly \GLOBAL??, not \DosDevices\: this also runs from IOCTL_OIB_SHOW_DEVICES, which
+        // the framework can dispatch inline in the calling (elevated user) thread. There
+        // \DosDevices\ resolves to that logon session's device map, so the link would be invisible
+        // to every other process (CreateFile \\.\interceptionNN fails with error 2).
         status = RtlStringCbPrintfW(
             symlinkNameBuffer,
             sizeof(symlinkNameBuffer),
-            L"\\DosDevices\\%ls%02lu",
+            L"\\GLOBAL??\\%ls%02lu",
             DeviceNameBase,
             index + DeviceNumberBase
             );
