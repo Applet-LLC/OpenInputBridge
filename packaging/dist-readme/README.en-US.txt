@@ -1,4 +1,4 @@
-OpenInputBridge Installation Guide  1.01 2026-09-16 Applet LLC
+OpenInputBridge Installation Guide  1.03 2026-12-21 Applet LLC
 ==============================================================
 
 This package installs "OpenInputBridge", a Windows kernel driver that
@@ -9,7 +9,7 @@ EV-signed.
 
 Requirements
 ------------
-- Windows 11 24H2 or later, or Windows 10 (version 1607 or later, x64)
+- Windows 11 25H2 or later, or Windows 10 (version 1607 or later, x64)
 - Administrator privileges for installation
 - Test signing mode
   Your environment must be configured to allow test-signed device
@@ -61,6 +61,13 @@ Files in this package
   disclaimer there. It's written in Japanese; please translate it
   into your own language if needed.
 
+- oib-hide.bat
+- oib-show.bat
+- oib-game.ps1
+- OibCtl.exe, OibCtl-arm64.exe
+  Tools that temporarily hide the control devices. See "Hiding the
+  Control Devices (OibCtl)" for how to use them.
+
 - README.en-US.txt
 - README.ja-JP.txt
   This README.
@@ -94,6 +101,36 @@ To remove from the allowlist
 
 To show the current allowlist
     OpenInputBridgeSetup.exe --list-allowed-processes
+
+
+Hiding the Control Devices (OibCtl)
+-----------------------------------
+Some games refuse to start while a device named "interception" exists
+(the control devices \\.\interception00 and so on). OibCtl hides those
+devices while the driver stays loaded, and shows them again afterwards.
+Keyboard and mouse input keep working normally while they are hidden;
+only Interception-compatible capture and injection are unavailable.
+
+In the folder where you extracted this zip (the installation folder):
+- oib-hide.bat   hides the control devices
+- oib-show.bat   shows them again
+- oib-game.ps1   hides them, starts a game, and shows them again when it
+                 exits (run it from an elevated PowerShell)
+- OibCtl.exe     the underlying tool (status, hide, show, run, guard)
+  Run it with no arguments for a simple dialog.
+  On ARM64 PCs, OibCtl-arm64.exe is used.
+
+Note: a game started by oib-game.ps1 or "OibCtl run" runs with
+administrator rights (it is launched from an elevated process). For a game
+that refuses to run as administrator, hide the devices with
+"OibCtl guard <process name>" and start the game normally (with normal
+rights). The devices are shown again automatically when the game exits.
+
+Administrator rights are required (the scripts ask for them).
+Hiding is refused while an Interception client (for example a remapping
+tool) has a device open: close that tool first, then hide.
+The state is not saved: the devices are shown again after every reboot.
+Requires driver 1.03 or later.
 
 
 Uninstallation
@@ -138,6 +175,16 @@ may not be redistributed.
 
 Change History
 --------------
+1.03 2026-12-21
+  - Added support for Windows 10 (version 1607 or later, x64).
+    A separate Windows 10 driver (KMDF 1.19) is provided.
+
+  - Added OibCtl, which temporarily hides the control devices.
+    For games that refuse to start while an Interception device exists,
+    it hides \\.\interceptionNN and shows it again while the drivers stay
+    loaded. oib-hide.bat, oib-show.bat and oib-game.ps1 are included.
+    See "Hiding the Control Devices (OibCtl)" for how to use it.
+
 1.01 2026-09-16
   - Added ARM64 support
   - Bundled interception.dll (LGPL-3.0 license) in the redist folder
