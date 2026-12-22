@@ -23,6 +23,13 @@ The goal is to let existing open-source user-mode libraries, and the application
 
 ## Status
 
+### 1.03 (2026-12-22)
+
+- **Added support for Windows 10 (x64, version 1607 or later).** On Windows 10, a separate driver built with KMDF 1.19 (`x64_win10`) is used.
+- **Added OibCtl, which temporarily hides the control devices.** For games that refuse to start while an Interception device exists, it hides `\\.\interceptionNN` and shows it again while the drivers stay loaded. The driver now has management devices (`\\.\OibKbdManage`, `\\.\OibMouManage`). It has been verified on real hardware with the WHQL-signed driver. See [`docs/OIBCTL.md`](docs/OIBCTL.md) for how to use it.
+
+### General
+
 The WHQL version has been released. Please see [Releases](../../releases).
 Note that the evaluation and subscription versions have a known problem, [issue 12](https://github.com/Applet-LLC/OpenInputBridge/issues/12), and we have prepared version 1.02 with a fix. However, the fix has not yet been verified in an environment where the problem actually occurs.
 
@@ -150,6 +157,10 @@ are installed (specifying `keyboard`/`mouse` as an argument allows installing ju
 version/architecture check described above is performed by `OpenInputBridgeSetup.exe`
 itself on every run, whether or not `setup.bat` is used (it can be disabled with `--skip-version-check`, but this is intended for cases such as
 the dedicated installers of the Pro/Subscription editions performing an equivalent check themselves, and is normally not needed).
+
+### Hiding the control devices (OibCtl)
+
+For games that refuse to start while a device named `interception` exists, the package includes `oib-hide.bat`, `oib-show.bat`, `OibCtl.exe` and `oib-game.ps1` (in the same folder as `setup.bat`). Driver 1.03 or later is required, and they must be run with administrator rights. See [`docs/OIBCTL.md`](docs/OIBCTL.md) for how to use them.
 
 ### Uninstallation
 

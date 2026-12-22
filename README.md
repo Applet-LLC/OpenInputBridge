@@ -21,6 +21,13 @@ OpenInputBridge は、この**カーネルドライバ部分**を、
 
 ## ステータス
 
+### 1.03 (2026-12-22)
+
+- **Windows 10 (x64、バージョン1607以降) に対応しました。** Windows 10 では、KMDF 1.19 でビルドした専用のドライバ (`x64_win10`) を使います。
+- **コントロールデバイスを一時的に隠す OibCtl を追加しました。** Interception のデバイスが存在すると起動しないゲームのために、ドライバをロードしたまま `\\.\interceptionNN` を隠したり、元に戻したりできます。ドライバに管理デバイス (`\\.\OibKbdManage`、`\\.\OibMouManage`) を追加しています。WHQL署名版のドライバで、実機での動作確認を済ませています。使い方は [`docs/OIBCTL.ja.md`](docs/OIBCTL.ja.md) を参照してください。
+
+### 全般
+
 WHQL版はリリース済です。[Release](../../releases) をご覧ください。
 なお、評価版、サブスク版では、[issues 12](https://github.com/Applet-LLC/OpenInputBridge/issues/12) の問題があり、1.02として対策版を用意しました。ただし、実際に問題が起きている環境での改修確認は未だです。
 
@@ -153,6 +160,10 @@ x64版をARM64環境でそのまま実行すると、ドライバのインスト
 バージョン/アーキテクチャの確認は、`setup.bat`経由かどうかに関わらず`OpenInputBridgeSetup.exe`
 自身が毎回の実行時に行います（`--skip-version-check`で無効化できますが、これはPro/Subscription版
 の独自インストーラーが自前で同等のチェックを行っている場合などに使う想定で、通常は指定不要です）。
+
+### コントロールデバイスを隠す (OibCtl)
+
+`interception`という名前のデバイスが存在すると起動しないゲーム向けに、`oib-hide.bat`、`oib-show.bat`、`OibCtl.exe`、`oib-game.ps1`を同梱しています（`setup.bat`と同じフォルダにあります）。ドライバ1.03以降が必要で、管理者権限で実行します。使い方は [`docs/OIBCTL.ja.md`](docs/OIBCTL.ja.md) を参照してください。
 
 ### アンインストール手順
 
