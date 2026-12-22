@@ -1,4 +1,4 @@
-OpenInputBridge Installation Guide  1.03 2026-12-21 Applet LLC
+OpenInputBridge Installation Guide  1.03 2026-12-22 Applet LLC
 ==============================================================
 
 This package installs "OpenInputBridge", a Windows kernel driver that
@@ -9,7 +9,7 @@ EV-signed.
 
 Requirements
 ------------
-- Windows 11 25H2 or later, or Windows 10 (version 1607 or later, x64)
+- Windows 11 25H2 or later, or Windows 10 (x64, version 1607 or later)
 - Administrator privileges for installation
 - Test signing mode
   Your environment must be configured to allow test-signed device
@@ -133,6 +133,34 @@ The state is not saved: the devices are shown again after every reboot.
 Requires driver 1.03 or later.
 
 
+About ARM64 PCs
+---------------
+ARM64 PCs (Surface with Snapdragon X, Copilot+ PCs, etc.) are supported.
+
+- Only Windows 11 (ARM64) is supported. Windows 10 for ARM64 is not supported.
+- Run "setup.bat". It detects the PC architecture automatically and, on an ARM64 PC,
+  uses the native "OpenInputBridgeSetup-arm64.exe". You normally do not need to
+  do anything special.
+- Do not run OpenInputBridgeSetup.exe (the x64 build) directly. On an ARM64 PC,
+  running the x64 build under emulation fails to install the driver.
+  On an ARM64 PC, read every "OpenInputBridgeSetup.exe" in this document as
+  "OpenInputBridgeSetup-arm64.exe" (the arguments and behavior are the same).
+- The ARM64 drivers are in oib_kbd\arm64 and oib_mou\arm64. The installer picks
+  the one that matches the PC architecture automatically.
+- The client-side interception.dll for ARM64 is in redist\arm64. It is for native
+  ARM64 processes. x64 applications run under Windows emulation, so use
+  the interception.dll in redist\x64 for them.
+- Use OibCtl-arm64.exe to hide the control devices. oib-hide.bat, oib-show.bat and
+  oib-game.ps1 pick the right one for the PC automatically.
+- The drivers in this evaluation build are test-signed or EV-signed. Test signing mode
+  (bcdedit /set TESTSIGNING ON, with BitLocker and Secure Boot off) is required on
+  ARM64 PCs as well. If Smart App Control is on in Windows 11, it may block
+  test-signed drivers and unsigned binaries. In that case, turn Smart App Control
+  off (once it is off, it cannot be turned back on).
+- WHQL-signed device drivers (both x64 and ARM64) are available in the Subscription
+  and Pro editions listed under "Purchase". WHQL-signed drivers do not require
+  test signing mode.
+
 Uninstallation
 --------------
 Run "OpenInputBridgeSetup.exe /uninstall" from an elevated prompt,
@@ -173,10 +201,23 @@ The device driver bundled in this zip file is for evaluation only and
 may not be redistributed.
 
 
+Disclaimer
+----------
+Even if using the source code of this software, or the binaries built
+from it (including the EV-signed build, the Subscription edition
+containing the WHQL-signed build, and the Pro edition), results in any
+loss or incident, responsibility lies with the user, not with the
+developer or vendor. For example, if this driver is blocked by other
+antivirus or anti-cheat software, we will make reasonable efforts to
+address it, but we cannot promise a fix. That said, if you encounter an
+issue caused by a bug, we will make a good-faith effort to fix it where
+the issue can reasonably be improved.
+
+
 Change History
 --------------
-1.03 2026-12-21
-  - Added support for Windows 10 (version 1607 or later, x64).
+1.03 2026-12-22
+  - Added support for Windows 10 (x64, version 1607 or later).
     A separate Windows 10 driver (KMDF 1.19) is provided.
 
   - Added OibCtl, which temporarily hides the control devices.
